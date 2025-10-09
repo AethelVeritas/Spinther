@@ -75,4 +75,12 @@ I spent a lot of time troubleshooting the gerbers: I would upload the zip to jlc
 
 I also changed all the references for the default footprints such as the diodes from the silkscreen layer to F.Mask, so that they wouldn't show up on the final board. Didn't know you could edit the properties of multiple items in a selection before, but turns out you can do that by going to the toolbar, then "View", and then enabling the "Properties" panel.
 
-![image](pics/properties_panel.png) 
+![image](pics/properties_panel.png)
+
+## 9/10/2025
+**Time Spent: 4h**
+Read ZMK documentation, still confused about stuff, but I got the gist of the very basic stuff. 
+
+## 10/10/2025
+**Time Spent: 11h**
+Did a hell of a lot of troubleshooting today, and found a bunch of issues: the ground fill is not connected to GND on the MCU, so I had to draw a wire from the GND pins of the JST connectors to the GND pins of the MCUs, the pins of the JST connectors are assigned the other way around, so you have to switch the order of the wires of each battery before putting the JST connector back and plugging it into the connector soldered on the board. Then there's the power switch: for the right side you have to flip it up to turn it off and for the left you have to flip it down, which is just messed up. I'll have to fix all of these issues in the next iteration. I obviously also did all the soldering. I've got ZMK and a very basic one layer keymap working on the left half, so that good. Now I just have to make it work for both halves, and then set up support for ZMK studio. I had a lot to troubleshoot in ZMK, and because I didn't pay proper attention to the syntax and didn't see some spaces and used GPT to correct an error it too a lot to get it working. 
